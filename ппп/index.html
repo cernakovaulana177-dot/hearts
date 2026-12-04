@@ -1,0 +1,89 @@
+<hi>С НОВЫМ ГОДОМ</hi>
+<p>ЮЛИЯ СЕРГЕЕВНА</p>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым годом! ❤️</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #2b1055, #7597de);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+  .heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 24px;
+    pointer-events: none;
+    animation: fly linear forwards;
+    user-select: none;
+  }
+  @keyframes fly {
+    to {
+      transform: translateY(-110vh) rotate(360deg);
+      opacity: 0.2;
+    }
+  }
+  h1 {
+    position: fixed;
+    top: 40%;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    font-size: 6vw;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    z-index: 10;
+  }
+  #counter {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    color: #fff;
+    font-size: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 14px;
+    border-radius: 20px;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+<h1>С Новым годом! ❤️</h1>
+<div id="counter">Сердечек: 0</div>
+
+<script>
+  let count = 0;
+
+  // Сердечки появляются сами
+  setInterval(createHeart, 300);
+
+  // И по тапу/клику в любом месте
+  document.addEventListener('click', createHeart);
+
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = ['❤️', '💖', '💘', '🩷'][Math.floor(Math.random() * 4)];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+    // Разная скорость полёта: от 3 до 6 секунд
+    heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+
+    document.body.appendChild(heart);
+    count++;
+    document.getElementById('counter').textContent = 'Сердечек: ' + count;
+
+    // Удаляем сердечко после того, как оно улетело
+    setTimeout(() => heart.remove(), 6000);
+  }
+</script>
+
+</body>
+</html>
